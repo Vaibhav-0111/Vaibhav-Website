@@ -1,109 +1,58 @@
-<div align="center">
+# Vaibhav Tripathi Portfolio
 
-# 🚀 Vaibhav Tripathi — Portfolio
+A modern, interactive personal portfolio built with React, TypeScript, and Three.js.
+It showcases projects, skills, certifications, experience, and a contact form in a
+3D-first UI.
 
-**Data Scientist · AI/ML Engineer · Patent Analyst · Python Developer**
+## Project Overview
 
-[![GitHub](https://img.shields.io/badge/GitHub-Vaibhav--0111-8b5cf6?style=for-the-badge&logo=github)](https://github.com/Vaibhav-0111)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-vaibhavtripathi75-0077B5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/vaibhavtripathi75)
-[![Email](https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail)](mailto:vaibhavtripathi724@gmail.com)
+This portfolio includes:
 
-</div>
+- Animated hero section with multilingual greetings
+- 3D sections for skills and project highlights
+- About, experience, and certifications sections
+- Contact form integration
+- Dedicated resume route
 
----
+## Tech Stack
 
-## 👨‍💻 About
+- React 18
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Three.js with React Three Fiber and Drei
+- Supabase
 
-**Vaibhav Tripathi** — B.Tech CSE student at Lovely Professional University (CGPA: 8.00).
-Passionate about building agentic AI systems, data pipelines, and impactful digital solutions.
-
-- 🏆 **Global Rank 1** — Virtu Hack International Hackathon (21,000+ participants)
-- 🎯 **SIH 2025 Finalist** | **Unstoppable Hackathon Finalist** (1 Lakh+ participants)
-- 🔬 **Patent Analyst Trainee** @ LPU
-- 🤖 Built 7-agent LangGraph pipelines, RAG systems, and ML-driven agriculture solutions
-
----
-
-## ✨ Portfolio Sections
-
-| Section | Description |
-|---|---|
-| **Hero** | 3D animated scene, multi-language greetings, achievements |
-| **Skills** | Interactive 3D skill sphere with 20+ technologies |
-| **Projects** | Clickable 3D floating cubes — each cube = one project |
-| **Experience** | LPU Patent Analyst + Freelance AI Startup |
-| **Certifications** | 5 verified certs + 5 hackathon achievements |
-| **About** | Background, education, skills grid |
-| **Contact** | EmailJS-powered contact form |
-| **Resume** | Full CV at `/resume` route |
-
----
-
-## 🛠️ Tech Stack
-
-```
-Frontend    →  React 18 + TypeScript + Vite
-Styling     →  Tailwind CSS + shadcn/ui
-Animation   →  Framer Motion
-3D          →  Three.js + React Three Fiber + Drei
-Email       →  EmailJS
-Database    →  Supabase
-Fonts       →  Orbitron · Rajdhani · Exo 2
-```
-
----
-
-## 🚀 Getting Started
+## Run Locally
 
 ```bash
-# 1. Clone
-git clone https://github.com/Vaibhav-0111/portfolio.git
-cd portfolio
-
-# 2. Install
+git clone https://github.com/Vaibhav-0111/hyperdrive-portfolio-main.git
+cd hyperdrive-portfolio-main
 npm install
-
-# 3. Run
 npm run dev
 ```
 
-Open **http://localhost:8080**
+Default local URL: http://localhost:8080
 
----
+## Environment Variables
 
-## ⚙️ Environment Variables
-
-Create `.env` in project root:
+Create a `.env` file in the project root:
 
 ```env
 VITE_SUPABASE_URL=your_supabase_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
----
-
-## 📦 Build & Deploy
+## Build
 
 ```bash
-npm run build    # production build → dist/
-npm run preview  # preview locally
+npm run build
+npm run preview
 ```
 
-Deploy to **Vercel**, **Netlify**, or **GitHub Pages**.
+## Contact
 
----
-
-## 📬 Contact
-
-| | |
-|---|---|
-| 📧 Email | vaibhavtripathi724@gmail.com |
-| 📞 Phone | +91 9198446066 |
-| 💼 LinkedIn | [vaibhavtripathi75](https://linkedin.com/in/vaibhavtripathi75) |
-| 🐙 GitHub | [Vaibhav-0111](https://github.com/Vaibhav-0111) |
-
----
-
-<div align="center">
-Made with ❤️ by <b>Vaibhav Tripathi</b>
-</div>
+- Email: vaibhavtripathi724@gmail.com
+- LinkedIn: https://linkedin.com/in/vaibhavtripathi75
+- GitHub: https://github.com/Vaibhav-0111
