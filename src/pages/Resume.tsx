@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Download, Mail, Linkedin, Github, Phone } from 'lucide-react';
+import { ArrowLeft, Download, Mail, Linkedin, Github, Phone, ExternalLink } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export default function Resume() {
@@ -22,7 +22,7 @@ export default function Resume() {
           </Button>
           <Button
             onClick={() => window.open('/vaibhav-tripathi-cv.pdf', '_blank')}
-            className="gap-2 bg-primary"
+            className="gap-2 bg-primary text-primary-foreground"
           >
             <Download className="w-4 h-4" />
             Download PDF
@@ -34,13 +34,16 @@ export default function Resume() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-card rounded-lg shadow-lg p-8 md:p-12 print:shadow-none print:p-8"
+          className="bg-card rounded-2xl shadow-xl p-8 md:p-12 print:shadow-none print:p-8 border border-border/40"
           id="resume-content"
         >
           {/* Header */}
           <div className="border-b border-border pb-6 mb-6">
-            <h1 className="text-4xl md:text-5xl font-bold text-gradient mb-4">Vaibhav Tripathi</h1>
-            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
+              <h1 className="text-4xl md:text-5xl font-bold text-gradient">Vaibhav Tripathi</h1>
+              <span className="text-primary font-semibold text-lg">Backend Developer | Java | Spring Boot</span>
+            </div>
+            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mt-3">
               <a href="mailto:vaibhavtripathi724@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Mail className="w-4 h-4" />vaibhavtripathi724@gmail.com
               </a>
@@ -56,58 +59,32 @@ export default function Resume() {
             </div>
           </div>
 
-          {/* Skills */}
+          {/* Technical Skills */}
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <span className="text-primary">●</span>Skills
+              <span className="text-primary">●</span>Technical Skills
             </h2>
-            <div className="ml-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div><span className="font-semibold text-foreground">Languages:</span><span className="text-muted-foreground ml-2">C++, Python, Java, SQL</span></div>
-              <div><span className="font-semibold text-foreground">Frameworks:</span><span className="text-muted-foreground ml-2">NumPy, Matplotlib & Seaborn, Pandas, Scikit-learn, LangChain, LangGraph</span></div>
-              <div><span className="font-semibold text-foreground">Tools / Platforms:</span><span className="text-muted-foreground ml-2">MySQL, VS Code, Jupyter Notebook, Docker, Streamlit, FastAPI, GitHub, Git, Power BI</span></div>
-              <div><span className="font-semibold text-foreground">Soft Skills:</span><span className="text-muted-foreground ml-2">Problem-Solving, Team Player, Adaptability, Team Collaboration, Communication</span></div>
-            </div>
-          </section>
-
-          {/* Internship */}
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <span className="text-primary">●</span>Internship
-            </h2>
-            <div className="ml-4 space-y-6">
-
+            <div className="ml-4 space-y-2.5 text-sm">
               <div>
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h3 className="text-xl font-semibold text-foreground">Lovely Professional University</h3>
-                    <p className="text-primary font-medium">Patent Analyst Trainee</p>
-                  </div>
-                  <span className="text-muted-foreground text-sm whitespace-nowrap">Mar '25 – Present</span>
-                </div>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                  <li>Conducted comprehensive prior art searches and patentability assessments using scientific literature, patent databases, and technology disclosures to determine novelty and inventive step of proposed inventions.</li>
-                  <li>Drafted complete patent documentation, including specifications, claims, abstracts, and technical descriptions, ensuring alignment with IP laws, technical standards, and institutional guidelines.</li>
-                  <li>Supported IP strategy and portfolio development by analyzing technology trends, competitor patents, and innovation landscapes, contributing to stronger institutional patent quality and research-driven decision-making.</li>
-                </ul>
-                <p className="text-xs text-primary/70 mt-2">Tech: MS Word, IPR Rules, Patent Laws</p>
+                <span className="font-semibold text-foreground">Languages:</span>
+                <span className="text-muted-foreground ml-2">Java, Python, SQL, C++, JavaScript, HTML, CSS</span>
               </div>
-
               <div>
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h3 className="text-xl font-semibold text-foreground">FreeLancing — AI StartUp</h3>
-                    <p className="text-primary font-medium">Frontend Developer</p>
-                  </div>
-                  <span className="text-muted-foreground text-sm whitespace-nowrap">Jul '24 – Aug '24</span>
-                </div>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                  <li>Delivered 4–5 production-quality websites at an AI-based web development startup by applying AI-assisted, scalable development to meet client needs and reduce performance bottlenecks.</li>
-                  <li>Built responsive frontends using Lovable and integrated backend logic with Cursor, ensuring efficient, Agile/SDLC-compliant system development.</li>
-                  <li>Managed real-time databases, authentication, and secure API integration using Supabase, enabling dynamic data synchronization and reliable deployments.</li>
-                </ul>
-                <p className="text-xs text-primary/70 mt-2">Tech: Lovable, Supabase, Cursor, Real-Time Data Integration, AI-Driven Website Architecture</p>
+                <span className="font-semibold text-foreground">Backend:</span>
+                <span className="text-muted-foreground ml-2">Spring Boot, Spring MVC, Spring Data JPA, Spring Security, JWT, REST APIs, Hibernate, FastAPI</span>
               </div>
-
+              <div>
+                <span className="font-semibold text-foreground">Database & Messaging:</span>
+                <span className="text-muted-foreground ml-2">PostgreSQL, Flyway, Kafka, Redis, Supabase, Qdrant</span>
+              </div>
+              <div>
+                <span className="font-semibold text-foreground">Tools & Testing:</span>
+                <span className="text-muted-foreground ml-2">Git, GitHub, Docker, Docker Compose, Maven, JUnit, Testcontainers, Jupyter Notebook, Power BI, Excel</span>
+              </div>
+              <div>
+                <span className="font-semibold text-foreground">AI / ML:</span>
+                <span className="text-muted-foreground ml-2">LangChain, LangGraph, RAG, Spring AI, Pandas, Scikit-learn, NumPy, Seaborn, Matplotlib</span>
+              </div>
             </div>
           </section>
 
@@ -118,145 +95,195 @@ export default function Resume() {
             </h2>
             <div className="ml-4 space-y-6">
 
+              {/* Project 1 */}
               <div>
-                <div className="flex justify-between items-start mb-2">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground">Reliable Webhook Delivery Service</h3>
+                    <p className="text-xs text-primary font-medium">Java, Spring Boot, Spring Data JPA, PostgreSQL, Flyway, Docker, Testcontainers, JUnit</p>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm mt-1 sm:mt-0">
+                    <a href="https://github.com/Vaibhav-0111" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1 text-xs">
+                      <Github className="w-3.5 h-3.5" /> GitHub
+                    </a>
+                    <span className="text-muted-foreground text-xs whitespace-nowrap">Aug 2026</span>
+                  </div>
+                </div>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1.5 text-sm">
+                  <li>Built a multi-tenant webhook delivery service (10 REST endpoints), designed as a leased job queue sending HMAC-SHA256 signed callbacks with at-least-once delivery.</li>
+                  <li>Saved events and deliveries in one @Transactional with idempotent ingestion; claimed jobs using FOR UPDATE SKIP LOCKED and a 30s crash-recovery lease (zero double-claims, 5 workers, 100 deliveries).</li>
+                  <li>Implemented decorrelated-jitter retries (8 attempts, dead-letter and redrive), a per-endpoint circuit breaker, SSRF-safe URL validation and tenant isolation via TenantFilter.</li>
+                  <li>Used Flyway migrations, JUnit and Testcontainers tests, Docker Compose and Actuator health checks.</li>
+                </ul>
+              </div>
+
+              {/* Project 2 */}
+              <div>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground">NimbusCart — User Service (Microservice)</h3>
+                    <p className="text-xs text-primary font-medium">Java, Spring Boot, Spring Security, JWT, JPA/Hibernate, PostgreSQL, Flyway, Maven</p>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm mt-1 sm:mt-0">
+                    <a href="https://github.com/Vaibhav-0111" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1 text-xs">
+                      <Github className="w-3.5 h-3.5" /> GitHub
+                    </a>
+                    <span className="text-muted-foreground text-xs whitespace-nowrap">Jul 2026 – Aug 2026</span>
+                  </div>
+                </div>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1.5 text-sm">
+                  <li>Built a user microservice with Spring Boot, Spring Data JPA and PostgreSQL using layered architecture (controller, service, repository), DTOs and Bean Validation.</li>
+                  <li>Secured REST APIs with Spring Security: JWT login, custom auth filter, BCrypt password hashing and role-based access (@PreAuthorize, ADMIN-only delete).</li>
+                  <li>Added centralized @RestControllerAdvice error handling and Flyway migrations.</li>
+                </ul>
+              </div>
+
+              {/* Project 3 */}
+              <div>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
                   <div>
                     <h3 className="text-xl font-semibold text-foreground">Autonomous Enterprise Intelligence System</h3>
-                    <a href="https://github.com/Vaibhav-0111/enterprise-agentic-rag" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm">GitHub</a>
+                    <p className="text-xs text-primary font-medium">Python, LangGraph, LangChain, GPT-4o, Qdrant, PostgreSQL, FastAPI, Streamlit, Docker</p>
                   </div>
-                  <span className="text-muted-foreground text-sm">Mar '25</span>
+                  <div className="flex items-center gap-3 text-sm mt-1 sm:mt-0">
+                    <a href="https://github.com/Vaibhav-0111/enterprise-agentic-rag" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1 text-xs">
+                      <Github className="w-3.5 h-3.5" /> GitHub
+                    </a>
+                    <span className="text-muted-foreground text-xs whitespace-nowrap">Mar 2025</span>
+                  </div>
                 </div>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                  <li>Designed a 7-agent LangGraph pipeline — Planner, Retriever, SQL, Analytics, Visualization, Explanation, and Critic — to autonomously answer complex business questions via document retrieval, database querying, and insight generation.</li>
-                  <li>Built a RAG pipeline with Qdrant embedding 24,000+ document chunks and a natural language to SQL agent using GPT-4o with live PostgreSQL execution and automated Plotly chart generation.</li>
-                  <li>Deployed via Docker Compose with a FastAPI backend and Streamlit UI; integrated LangSmith tracing and a Critic agent for hallucination detection, achieving 94% average output confidence.</li>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1.5 text-sm">
+                  <li>Created a LangGraph multi-agent system with 7 agents (Planner, Retriever, SQL, Analytics, Visualization, Explanation, Critic) that answers complex business questions from documents and databases.</li>
+                  <li>Implemented RAG over 24,000+ chunks in Qdrant, a GPT-4o NL-to-SQL agent with live PostgreSQL execution, and Plotly chart generation.</li>
+                  <li>Deployed with Docker Compose, FastAPI and Streamlit; traced agents with LangSmith and a Critic agent for hallucination detection (94% avg. confidence).</li>
                 </ul>
-                <p className="text-xs text-primary/70 mt-2">Tech: Python, LangGraph, LangChain, GPT-4o, Qdrant, PostgreSQL, FastAPI, Streamlit, Docker</p>
               </div>
 
+              {/* Project 4 */}
               <div>
-                <div className="flex justify-between items-start mb-2">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">Agro-AI</h3>
-                    <a href="https://green-eye-tlbw.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm">GitHub / Live</a>
+                    <h3 className="text-xl font-semibold text-foreground">Agro – AI Crop Health & Stress Predictor</h3>
+                    <p className="text-xs text-primary font-medium">Python, CNN, LSTM, ONNX Runtime, Gemini API, PyTorch</p>
                   </div>
-                  <span className="text-muted-foreground text-sm">Oct '25</span>
+                  <div className="flex items-center gap-3 text-sm mt-1 sm:mt-0">
+                    <a href="https://green-eye-tlbw.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1 text-xs">
+                      <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+                    </a>
+                    <span className="text-muted-foreground text-xs whitespace-nowrap">Oct 2025</span>
+                  </div>
                 </div>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                  <li>Built an AI-powered remote sensing pipeline to monitor crop health, soil conditions, and pest risks using multispectral and hyperspectral imagery combined with ground-sensor data.</li>
-                  <li>Processed Sentinel, Landsat, and Indian Pines datasets using CNN–LSTM models to detect crop stress, pest outbreaks, anomalies, and enable multi-source fusion with 3D visual dashboards and real-time alerts.</li>
-                  <li>Developed an ML-driven early warning system for crop monitoring and precision agriculture using satellite imagery and sensor data.</li>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1.5 text-sm">
+                  <li>Built a crop disease and stress prediction system using CNN + LSTM on PlantVillage (~54K images) and sensor time-series data, reaching 96.3% accuracy.</li>
+                  <li>Deployed with ONNX Runtime for real-time inference, anomaly detection and crop recommendations.</li>
+                  <li>Integrated Gemini API for conversational crop advisories and agricultural health insights.</li>
                 </ul>
-                <p className="text-xs text-primary/70 mt-2">Tech: HTML, CSS, JavaScript, Machine Learning, Python</p>
               </div>
 
+              {/* Project 5 */}
               <div>
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h3 className="text-xl font-semibold text-foreground">NEONLIB — Secure Library Management System</h3>
-                    <a href="https://github.com/Vaibhav-0111/neonlib" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm">GitHub</a>
-                  </div>
-                  <span className="text-muted-foreground text-sm">Jan '26</span>
-                </div>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                  <li>Built a modular full-stack Library Management System with an 8-table relational schema and strict 3-layer MVC architecture (app → services → database), enabling fast CRUD operations and structured DB management.</li>
-                  <li>Applied DSA concepts including Linear Search O(n), hash-based lookups O(1), and Timsort O(n log n) to optimize book search, session management, and top-borrowed rankings.</li>
-                  <li>Used SHA-256 hashing and parameterized SQL queries to implement secure authentication preventing SQL injection; includes role-based access, fine tracking, wishlist, star ratings, and in-app notifications.</li>
-                </ul>
-                <p className="text-xs text-primary/70 mt-2">Tech: Python, Streamlit, SQLite, SHA-256, DSA, MVC Architecture</p>
-              </div>
-
-              <div>
-                <div className="flex justify-between items-start mb-2">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
                   <div>
                     <h3 className="text-xl font-semibold text-foreground">COVID-19 Variants Detection Analyzer</h3>
-                    <a href="https://github.com/Vaibhav-0111/COVID-19-Detection-Analyzer" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm">GitHub</a>
+                    <p className="text-xs text-primary font-medium">Python, Pandas, NumPy, Plotly, Matplotlib, Seaborn, Scikit-learn, Streamlit</p>
                   </div>
-                  <span className="text-muted-foreground text-sm">Jun '25</span>
+                  <div className="flex items-center gap-3 text-sm mt-1 sm:mt-0">
+                    <a href="https://github.com/Vaibhav-0111/COVID-19-Detection-Analyzer" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1 text-xs">
+                      <Github className="w-3.5 h-3.5" /> GitHub
+                    </a>
+                    <span className="text-muted-foreground text-xs whitespace-nowrap">Jun 2025</span>
+                  </div>
                 </div>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                  <li>Established a data-driven system to analyze global COVID-19 variant patterns, transmission behavior, and infection outcomes using large-scale genomic and epidemiological data.</li>
-                  <li>Preprocessed genomic data using Pandas and NumPy; applied Logistic Regression, Random Forest, and SVM to classify variants and predict infection severity, visualized via Matplotlib and Seaborn.</li>
-                  <li>Generated accurate classifications and actionable insights on severity, transmission dynamics, and regional spread trends, improving predictive understanding of emerging variants.</li>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1.5 text-sm">
+                  <li>Built a Streamlit analytics platform with interactive dashboards for SARS-CoV-2 variant evolution, lineage distribution and geographical spread.</li>
+                  <li>Trained Random Forest, Logistic Regression and SVM models for lineage prediction; Random Forest reached 95.1% accuracy, 94.6% F1 and 0.97 ROC-AUC.</li>
+                  <li>Engineered exploratory genomic data workflows with Pandas and visualized mutation spread across geographies using Plotly and Seaborn.</li>
                 </ul>
-                <p className="text-xs text-primary/70 mt-2">Tech: Python, Pandas, NumPy, Scikit-learn</p>
               </div>
 
             </div>
           </section>
 
-          {/* Training */}
+          {/* Experience / Internships */}
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <span className="text-primary">●</span>Training
+              <span className="text-primary">●</span>Experience
             </h2>
-            <div className="ml-4">
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="text-xl font-semibold text-foreground">CSE Pathshala – Advanced Python for ML & AI</h3>
-                <span className="text-muted-foreground text-sm whitespace-nowrap">Jun '25 – Jul '25</span>
+            <div className="ml-4 space-y-6">
+
+              <div>
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground">Cohortia Labs</h3>
+                    <p className="text-primary font-medium">AI Engineer (Developer)</p>
+                    <p className="text-xs text-muted-foreground">AI-based web development start-up | Supabase (PostgreSQL), Lovable, Cursor</p>
+                  </div>
+                  <span className="text-muted-foreground text-sm whitespace-nowrap">Jul 2025 – Jun 2026</span>
+                </div>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1.5 text-sm">
+                  <li>Delivered 5 client-ready, production-quality web apps, from requirement analysis and scalable backend design to deployment.</li>
+                  <li>Built backend logic, authentication and secure API integrations on Supabase (PostgreSQL); achieved 99% uptime in testing and 30% faster response time.</li>
+                </ul>
               </div>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                <li>Completed Summer Training Internship at CSE Pathshala with focus on logic building, programming, and Advanced Machine Learning Concepts.</li>
-                <li>Developed strong problem-solving and machine learning concept thinking through hands-on practice in Python.</li>
-                <li>Strengthened foundational ML skills and applied Python concepts to build various ML models.</li>
-              </ul>
+
+              <div>
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground">Lovely Professional University</h3>
+                    <p className="text-primary font-medium">Patent Analyst Trainee</p>
+                  </div>
+                  <span className="text-muted-foreground text-sm whitespace-nowrap">Mar 2025 – Dec 2025</span>
+                </div>
+                <ul className="list-disc list-inside text-muted-foreground space-y-1.5 text-sm">
+                  <li>Conducted 40+ prior-art searches (IEEE, WIPO, Espacenet); delivered 30+ patentability reports.</li>
+                  <li>Drafted patent specifications, claims and abstracts; evaluated 50+ competitor patents.</li>
+                </ul>
+              </div>
+
             </div>
           </section>
 
-          {/* Certifications */}
+          {/* Achievements & Certifications */}
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <span className="text-primary">●</span>Certifications
+              <span className="text-primary">●</span>Achievements & Certifications
             </h2>
-            <ul className="ml-4 space-y-2 text-muted-foreground">
-              <li className="flex justify-between"><a href="https://drive.google.com/file/d/1Efx9yN8EjwMhFxb_rJ6BD7JvbN7etxUh/view" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Cloud Computing — IIT Madras</a><span className="text-sm">Aug '25</span></li>
-              <li className="flex justify-between"><a href="https://www.coursera.org/account/accomplishments/verify/4BDBLTCHMOCX" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google IT Automation — Coursera</a><span className="text-sm">Aug '25</span></li>
-              <li className="flex justify-between"><a href="https://drive.google.com/file/d/1FvYVi5BX0gVExSZy6vhRfDYUuhCHv_Yz/view" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Computational Theory: Language Principle & Finite Automata — Infosys</a><span className="text-sm">Jul '25</span></li>
-              <li className="flex justify-between"><a href="https://www.coursera.org/account/accomplishments/professional-cert/5B4CINSYZYO8" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google Data Analytics — Coursera</a><span className="text-sm">Dec '24</span></li>
-              <li className="flex justify-between"><a href="https://www.coursera.org/account/accomplishments/professional-cert/JBK2XV8CW0R9" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google IT Support — Coursera</a><span className="text-sm">Jun '24</span></li>
-            </ul>
-          </section>
-
-          {/* Achievements */}
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <span className="text-primary">●</span>Achievements
-            </h2>
-            <div className="ml-4 space-y-4">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-semibold text-foreground">🏆 Global Rank 1 – Virtu Hack International Hackathon</h3>
-                  <p className="text-muted-foreground text-sm">Secured Rank 1 among 21,000+ participants by building an AI-based solution.</p>
-                </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Oct '25</span>
+            <div className="ml-4 space-y-3 text-sm">
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="font-semibold text-foreground">🏆 Rank 1 — VirtuHack International Hackathon</span>
+                <span className="text-muted-foreground text-xs">Top of 21k+ participants | 2025</span>
               </div>
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-semibold text-foreground">🎯 Smart India Hackathon (SIH 2025) Finalist</h3>
-                  <p className="text-muted-foreground text-sm">Among 10,000+ participants in the internal round of SIH.</p>
-                </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Nov '25</span>
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="font-semibold text-foreground">🥇 Rank 1 — Tech Synergy (Cipher Schools)</span>
+                <span className="text-muted-foreground text-xs">Top of 5k+ participants | 2025</span>
               </div>
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-semibold text-foreground">🚀 The Unstoppable Hackathon Finalist</h3>
-                  <p className="text-muted-foreground text-sm">Among 1 Lakh+ participants in the virtual round held on UnStop.</p>
-                </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Nov '25</span>
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="font-semibold text-foreground">🎯 Finalist — Smart India Hackathon (SIH 2025)</span>
+                <span className="text-muted-foreground text-xs">Advanced from 10k+ participants | 2025</span>
               </div>
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-semibold text-foreground">🥇 Secured Rank 1 – Tech Synergy by Cipher Schools</h3>
-                  <p className="text-muted-foreground text-sm">Among 5,000+ participants.</p>
-                </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Jul '25</span>
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="font-semibold text-foreground">🚀 Finalist — The Unstoppable Hackathon</span>
+                <span className="text-muted-foreground text-xs">Unstop, 100,000+ participants | 2025</span>
               </div>
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-semibold text-foreground">⭐ Secured Rank 5 – Code-a-haunt by LPU</h3>
-                  <p className="text-muted-foreground text-sm">Among 15,000+ participants.</p>
-                </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Jul '25</span>
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="font-semibold text-foreground">⭐ Rank 5 — Code-a-haunt</span>
+                <span className="text-muted-foreground text-xs">LPU, 15k+ participants | 2025</span>
+              </div>
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="text-muted-foreground">Cloud Computing — IIT Madras</span>
+                <span className="text-muted-foreground text-xs">2025</span>
+              </div>
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="text-muted-foreground">Google IT Automation — Coursera</span>
+                <span className="text-muted-foreground text-xs">2025</span>
+              </div>
+              <div className="flex justify-between items-center py-1 border-b border-border/30">
+                <span className="text-muted-foreground">Computational Theory: Language Principle & Finite Automata Theory — Infosys</span>
+                <span className="text-muted-foreground text-xs">2025</span>
+              </div>
+              <div className="flex justify-between items-center py-1">
+                <span className="text-muted-foreground">Google Data Analytics — Coursera</span>
+                <span className="text-muted-foreground text-xs">2024</span>
               </div>
             </div>
           </section>
@@ -269,27 +296,27 @@ export default function Resume() {
             <div className="ml-4 space-y-4">
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="text-xl font-semibold text-foreground">Lovely Professional University</h3>
-                  <p className="text-muted-foreground">B.Tech – Computer Science and Engineering · CGPA: 8.00</p>
-                  <p className="text-xs text-muted-foreground">Phagwara, Punjab</p>
+                  <h3 className="text-xl font-semibold text-foreground">Lovely Professional University, Phagwara</h3>
+                  <p className="text-muted-foreground text-sm">B.Tech — Computer Science & Engineering</p>
+                  <p className="text-xs text-primary font-medium mt-0.5">CGPA: 8.0</p>
                 </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Aug '21 – Present</span>
+                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Aug 2023 – Present</span>
               </div>
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="text-xl font-semibold text-foreground">Avadh Collegiate</h3>
-                  <p className="text-muted-foreground">Intermediate · PCM · 70%</p>
-                  <p className="text-xs text-muted-foreground">Lucknow, Uttar Pradesh</p>
+                  <h3 className="text-xl font-semibold text-foreground">Avadh Collegiate, Lucknow</h3>
+                  <p className="text-muted-foreground text-sm">Class XII — Intermediate (PCM)</p>
+                  <p className="text-xs text-primary font-medium mt-0.5">Score: 70%</p>
                 </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Apr '21 – Mar '22</span>
+                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">2022</span>
               </div>
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="text-xl font-semibold text-foreground">Avadh Collegiate</h3>
-                  <p className="text-muted-foreground">Matriculation · 91%</p>
-                  <p className="text-xs text-muted-foreground">Lucknow, Uttar Pradesh</p>
+                  <h3 className="text-xl font-semibold text-foreground">Avadh Collegiate, Lucknow</h3>
+                  <p className="text-muted-foreground text-sm">Class X — Matriculation</p>
+                  <p className="text-xs text-primary font-medium mt-0.5">Score: 91%</p>
                 </div>
-                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">Apr '19 – Mar '20</span>
+                <span className="text-muted-foreground text-sm whitespace-nowrap ml-4">2020</span>
               </div>
             </div>
           </section>

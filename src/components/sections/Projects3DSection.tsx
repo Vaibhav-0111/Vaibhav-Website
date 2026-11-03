@@ -5,65 +5,95 @@ import { OrbitControls, Stars, PerspectiveCamera } from '@react-three/drei';
 import { ProjectShowcase3D } from '../3d/ProjectShowcase3D';
 import { EnhancedParticleField } from '../3d/EnhancedParticleField';
 import { Suspense } from 'react';
-import { ExternalLink, Github, X } from 'lucide-react';
-import { Badge } from '../ui/badge';
+import { ExternalLink, Github, X, ChevronRight } from 'lucide-react';
 
-const projects = [
+export interface ProjectData {
+  title: string;
+  shortName: string;
+  description: string;
+  bullets: string[];
+  tech: string[];
+  color: string;
+  github: string;
+  live: string;
+  date: string;
+}
+
+export const projects: ProjectData[] = [
   {
-    title: "Autonomous Enterprise\nIntelligence System",
-    description: "Designed a 7-agent LangGraph pipeline — Planner, Retriever, SQL, Analytics, Visualization, Explanation, and Critic — to autonomously answer complex business questions via document retrieval, database querying, and insight generation. Achieved 94% average output confidence.",
+    title: "Reliable Webhook Delivery Service",
+    shortName: "Webhook Delivery Service",
+    description: "Built a multi-tenant webhook delivery service (10 REST endpoints), designed as a leased job queue sending HMAC-SHA256 signed callbacks with guaranteed at-least-once delivery.",
     bullets: [
-      "RAG pipeline with Qdrant embedding 24,000+ document chunks",
-      "Natural language → SQL agent using GPT-4o with live PostgreSQL",
-      "Deployed via Docker Compose with FastAPI + Streamlit UI",
+      "Saved events and deliveries in one @Transactional with idempotent ingestion; claimed jobs using FOR UPDATE SKIP LOCKED and a 30s crash-recovery lease (zero double-claims, 5 workers, 100 deliveries).",
+      "Implemented decorrelated-jitter retries (8 attempts, dead-letter and redrive), a per-endpoint circuit breaker, SSRF-safe URL validation and tenant isolation via TenantFilter.",
+      "Used Flyway migrations, JUnit and Testcontainers tests, Docker Compose and Actuator health checks.",
+    ],
+    tech: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Flyway", "Docker", "Testcontainers", "JUnit"],
+    color: "#38bdf8",
+    github: "https://github.com/Vaibhav-0111",
+    live: "",
+    date: "Aug 2026"
+  },
+  {
+    title: "NimbusCart — User Service (Microservice)",
+    shortName: "NimbusCart Microservice",
+    description: "High-performance user microservice with Spring Boot, Spring Data JPA, and PostgreSQL utilizing clean layered architecture, DTOs, and Bean Validation.",
+    bullets: [
+      "Built a user microservice with Spring Boot, Spring Data JPA and PostgreSQL using layered architecture (controller, service, repository), DTOs and Bean Validation.",
+      "Secured REST APIs with Spring Security: JWT login, custom auth filter, BCrypt password hashing and role-based access (@PreAuthorize, ADMIN-only delete).",
+      "Centralized @RestControllerAdvice error handling, robust audit logging, and automated Flyway schema migrations.",
+    ],
+    tech: ["Java", "Spring Boot", "Spring Security", "JWT", "JPA/Hibernate", "PostgreSQL", "Flyway", "Maven"],
+    color: "#34d399",
+    github: "https://github.com/Vaibhav-0111",
+    live: "",
+    date: "Jul 2026 – Aug 2026"
+  },
+  {
+    title: "Autonomous Enterprise Intelligence System",
+    shortName: "Enterprise Agentic RAG",
+    description: "Designed a 7-agent LangGraph system (Planner, Retriever, SQL, Analytics, Visualization, Explanation, Critic) that autonomously answers complex business questions from enterprise documents and databases.",
+    bullets: [
+      "Designed a 7-agent LangGraph pipeline to autonomously answer complex business questions via document retrieval, database querying, and insight generation.",
+      "Implemented RAG over 24,000+ chunks in Qdrant, a GPT-4o NL-to-SQL agent with live PostgreSQL execution, and automated Plotly chart generation.",
+      "Deployed via Docker Compose, FastAPI, and Streamlit; integrated LangSmith tracing and a Critic agent for hallucination detection (94% avg. confidence).",
     ],
     tech: ["Python", "LangGraph", "LangChain", "GPT-4o", "Qdrant", "PostgreSQL", "FastAPI", "Streamlit", "Docker"],
     color: "#a855f7",
     github: "https://github.com/Vaibhav-0111/enterprise-agentic-rag",
     live: "",
-    date: "Mar '25"
+    date: "Mar 2025"
   },
   {
-    title: "Agro-AI",
-    description: "Built an AI-powered remote sensing pipeline to monitor crop health, soil conditions, and pest risks using multispectral and hyperspectral imagery combined with ground-sensor data.",
+    title: "Agro – AI Crop Health Predictor",
+    shortName: "Agro – AI",
+    description: "End-to-end crop disease and stress prediction system using deep learning CNN + LSTM architectures on agricultural sensor streams and satellite imagery.",
     bullets: [
-      "CNN–LSTM models on Sentinel, Landsat & Indian Pines datasets",
-      "3D visual dashboards with real-time crop stress alerts",
-      "ML-driven early warning system for precision agriculture",
+      "Built a crop disease and stress prediction system using CNN + LSTM on PlantVillage (~54K images) and sensor time-series data, reaching 96.3% accuracy.",
+      "Optimized ML pipeline with ONNX Runtime for low-latency real-time inference, anomaly detection, and automated crop advisories.",
+      "Integrated Gemini API for conversational agricultural diagnosis and field management recommendations.",
     ],
-    tech: ["Python", "Machine Learning", "CNN-LSTM", "HTML", "CSS", "JavaScript"],
+    tech: ["Python", "CNN", "LSTM", "ONNX Runtime", "Gemini API", "PyTorch"],
     color: "#64ffda",
     github: "https://green-eye-tlbw.vercel.app/",
     live: "https://green-eye-tlbw.vercel.app/",
-    date: "Oct '25"
+    date: "Oct 2025"
   },
   {
-    title: "COVID-19 Variants\nDetection Analyzer",
-    description: "Established a data-driven system to analyze global COVID-19 variant patterns, transmission behavior, and infection outcomes using large-scale genomic and epidemiological data.",
+    title: "COVID-19 Variants Detection Analyzer",
+    shortName: "COVID-19 Analyzer",
+    description: "Data-driven analytics platform with interactive dashboards for SARS-CoV-2 variant evolution, transmission trends, and lineage prediction.",
     bullets: [
-      "Logistic Regression, Random Forest & SVM for variant classification",
-      "Pandas & NumPy preprocessing on genomic datasets",
-      "Matplotlib & Seaborn visualizations of regional spread trends",
+      "Built a Streamlit analytics platform with interactive dashboards for SARS-CoV-2 variant evolution, lineage distribution, and geographical spread.",
+      "Trained Random Forest, Logistic Regression, and SVM models for lineage prediction; Random Forest reached 95.1% accuracy, 94.6% F1, and 0.97 ROC-AUC.",
+      "Preprocessed genomic datasets using Pandas and NumPy; dynamic Plotly, Matplotlib, and Seaborn visual analytics.",
     ],
-    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Seaborn"],
+    tech: ["Python", "Pandas", "NumPy", "Plotly", "Matplotlib", "Seaborn", "Scikit-learn", "Streamlit"],
     color: "#ff6b9d",
     github: "https://github.com/Vaibhav-0111/COVID-19-Detection-Analyzer",
     live: "",
-    date: "Jun '25"
-  },
-  {
-    title: "NEONLIB — Secure\nLibrary System",
-    description: "A full-featured Library Management System built with Python, Streamlit & SQLite. Features a cyberpunk neon dark theme, strict 3-layer MVC architecture, and a complete set of DSA-powered operations.",
-    bullets: [
-      "8-table relational schema with SHA-256 auth, role-based access (Admin/Student), and SQL injection prevention via parameterized queries",
-      "DSA-driven: Linear Search O(n), Hash lookups O(1), Timsort O(n log n) for top-borrowed books, Set comprehension for unique authors",
-      "Full feature set: book issue/return with ₹5/day fines, wishlist, star ratings, reading history, notifications, and book requests with admin approval",
-    ],
-    tech: ["Python", "Streamlit", "SQLite", "SHA-256", "DSA", "MVC"],
-    color: "#22d3ee",
-    github: "https://github.com/Vaibhav-0111/neonlib",
-    live: "",
-    date: "Jan '26"
+    date: "Jun 2025"
   }
 ];
 
@@ -72,119 +102,183 @@ export const Projects3DSection = () => {
   const selectedProject = selected !== null ? projects[selected] : null;
 
   return (
-    <section id="projects" className="relative min-h-screen overflow-hidden">
+    <section id="projects" className="relative min-h-screen overflow-hidden py-20 flex flex-col justify-between">
       {/* Full-screen 3D Canvas */}
       <div className="absolute inset-0 z-0">
         <Canvas>
-          <PerspectiveCamera makeDefault position={[0, 0, 10]} fov={75} />
+          <PerspectiveCamera makeDefault position={[0, 0, 11]} fov={75} />
           <OrbitControls
             enablePan={false}
             enableZoom={false}
             enableRotate={selected === null}
             autoRotate={false}
           />
-          <ambientLight intensity={0.15} />
-          <pointLight position={[10, 10, 10]} intensity={1.2} color="#a855f7" />
+          <ambientLight intensity={0.25} />
+          <pointLight position={[10, 10, 10]} intensity={1.2} color="#38bdf8" />
           <pointLight position={[-10, -10, -10]} intensity={0.9} color="#64ffda" />
-          <pointLight position={[0, 10, -10]} intensity={0.6} color="#ff6b9d" />
+          <pointLight position={[0, 10, -10]} intensity={0.6} color="#a855f7" />
           <Stars radius={100} depth={50} count={6000} factor={4} saturation={0} fade speed={0.8} />
           <Suspense fallback={null}>
             <ProjectShowcase3D projects={projects} onSelect={setSelected} selected={selected} />
-            <EnhancedParticleField count={1500} interactive={true} color="#a855f7" speed={0.012} />
+            <EnhancedParticleField count={1500} interactive={true} color="#38bdf8" speed={0.012} />
           </Suspense>
         </Canvas>
       </div>
 
-      {/* Top title */}
-      <div className="absolute top-8 left-0 right-0 z-10 text-center pointer-events-none">
+      {/* Top Header - Spacious & Prominent */}
+      <div className="relative z-10 text-center px-4 pt-4 pointer-events-none">
         <motion.h2
-          className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
+          className="text-3xl md:text-5xl font-extrabold bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent mb-2"
+          initial={{ opacity: 0, y: -25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
         >
           Featured Projects
         </motion.h2>
-        <motion.p className="text-muted-foreground mt-2 text-sm"
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
+        <motion.p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto leading-relaxed"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
         >
-          Click a cube to explore • Drag to navigate
+          Click any 3D cube to inspect architecture and key engineering highlights
         </motion.p>
       </div>
 
-      {/* Side panel — slides in on cube click, exactly like the video */}
+      {/* Interactive Project Switcher (Clean bottom-docked pill menu) */}
+      <div className="relative z-20 px-4 pb-6 mt-auto">
+        <div className="flex flex-col items-center gap-3 max-w-5xl mx-auto">
+          {/* Project Switcher Bar */}
+          <motion.div 
+            className="flex flex-wrap items-center justify-center gap-2 md:gap-3 glass p-2 md:p-3 rounded-2xl backdrop-blur-xl border border-white/15 shadow-2xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            {projects.map((proj, idx) => {
+              const isSelected = selected === idx;
+              return (
+                <button
+                  key={proj.title}
+                  onClick={() => setSelected(isSelected ? null : idx)}
+                  className={`flex items-center gap-2 px-3.5 md:px-4 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 ${
+                    isSelected 
+                      ? 'shadow-lg scale-105' 
+                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                  }`}
+                  style={{
+                    background: isSelected ? `${proj.color}35` : 'transparent',
+                    border: `1.5px solid ${isSelected ? proj.color : 'rgba(255,255,255,0.12)'}`,
+                    color: isSelected ? proj.color : undefined
+                  }}
+                >
+                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: proj.color }}></span>
+                  <span>{proj.shortName}</span>
+                </button>
+              );
+            })}
+          </motion.div>
+
+          {/* Action Links */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <a href="https://github.com/Vaibhav-0111?tab=repositories" target="_blank" rel="noopener noreferrer"
+              className="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold glass border border-sky-400/40 text-sky-400 hover:bg-sky-400/15 transition-all flex items-center gap-2"
+            >
+              <Github className="w-4 h-4" />
+              <span>All Repositories</span>
+            </a>
+            <a href="/resume"
+              className="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold glass border border-purple-400/40 text-purple-400 hover:bg-purple-400/15 transition-all flex items-center gap-1.5"
+            >
+              <span>View Resume</span>
+              <ChevronRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Detail Drawer (Large Typography, Generous Line Spacing) */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
-            className="absolute top-0 left-0 h-full z-20 flex items-center"
-            initial={{ opacity: 0, x: -340 }}
+            className="fixed inset-y-0 left-0 z-50 flex items-center p-3 md:p-8"
+            initial={{ opacity: 0, x: -400 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -340 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+            exit={{ opacity: 0, x: -400 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
           >
             <div
-              className="relative m-4 md:m-8 p-6 md:p-8 rounded-2xl max-w-sm w-80 md:w-96"
+              className="relative p-6 md:p-8 rounded-3xl max-w-lg w-[92vw] sm:w-[460px] md:w-[500px] max-h-[90vh] overflow-y-auto"
               style={{
-                background: 'rgba(0,0,0,0.82)',
+                background: 'rgba(6, 6, 16, 0.94)',
                 border: `1.5px solid ${selectedProject.color}`,
-                backdropFilter: 'blur(18px)',
-                boxShadow: `0 0 40px ${selectedProject.color}30`,
+                backdropFilter: 'blur(24px)',
+                boxShadow: `0 0 60px ${selectedProject.color}40`,
               }}
             >
               {/* Close button */}
               <button
                 onClick={() => setSelected(null)}
-                className="absolute top-3 right-3 p-1.5 rounded-full hover:bg-white/10 transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/15 transition-colors text-white/70 hover:text-white"
+                aria-label="Close"
               >
-                <X className="w-4 h-4 text-white/60" />
+                <X className="w-5 h-5" />
               </button>
 
               {/* Date */}
-              <p className="text-xs text-white/40 mb-2 font-mono">{selectedProject.date}</p>
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-xs md:text-sm font-mono font-semibold px-3 py-1 rounded-lg" style={{ background: `${selectedProject.color}25`, color: selectedProject.color }}>
+                  {selectedProject.date}
+                </span>
+              </div>
 
               {/* Title */}
-              <h3 className="text-xl font-bold mb-3 leading-tight" style={{ color: selectedProject.color }}>
-                {selectedProject.title.replace('\n', ' ')}
+              <h3 className="text-2xl md:text-3xl font-extrabold mb-4 leading-snug" style={{ color: selectedProject.color }}>
+                {selectedProject.title}
               </h3>
 
               {/* Description */}
-              <p className="text-white/75 text-sm leading-relaxed mb-4">
+              <p className="text-white/90 text-sm md:text-base leading-relaxed mb-6 font-normal">
                 {selectedProject.description}
               </p>
 
-              {/* Bullet points */}
-              <ul className="space-y-1.5 mb-5">
-                {selectedProject.bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs text-white/60">
-                    <span style={{ color: selectedProject.color }} className="mt-0.5 shrink-0">▸</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
+              {/* Architecture & Highlights */}
+              <div className="mb-6 space-y-3">
+                <p className="text-xs md:text-sm font-bold uppercase tracking-wider" style={{ color: selectedProject.color }}>
+                  Key Highlights & Architecture:
+                </p>
+                <ul className="space-y-3">
+                  {selectedProject.bullets.map((bullet, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-white/80 leading-relaxed">
+                      <span style={{ color: selectedProject.color }} className="mt-1 shrink-0 font-bold text-sm">▸</span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               {/* Tech Stack */}
-              <div className="mb-5">
-                <p className="text-xs font-bold mb-2" style={{ color: selectedProject.color }}>Tech Stack:</p>
-                <div className="flex flex-wrap gap-1.5">
+              <div className="mb-7">
+                <p className="text-xs md:text-sm font-bold mb-2.5 uppercase tracking-wider" style={{ color: selectedProject.color }}>
+                  Tech Stack:
+                </p>
+                <div className="flex flex-wrap gap-2">
                   {selectedProject.tech.map((t) => (
-                    <span key={t} className="text-xs px-2 py-0.5 rounded-md font-medium"
-                      style={{ background: `${selectedProject.color}18`, border: `1px solid ${selectedProject.color}60`, color: '#ffffff' }}>
+                    <span key={t} className="text-xs md:text-sm px-3 py-1 rounded-lg font-medium"
+                      style={{ background: `${selectedProject.color}18`, border: `1px solid ${selectedProject.color}50`, color: '#ffffff' }}>
                       {t}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* Links */}
-              <div className="flex gap-3">
+              {/* Action Buttons */}
+              <div className="flex flex-wrap gap-3 pt-3 border-t border-white/10">
                 <a href={selectedProject.github} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs px-3 py-2 rounded-lg font-medium transition-all hover:scale-105"
-                  style={{ background: `${selectedProject.color}22`, border: `1px solid ${selectedProject.color}`, color: selectedProject.color }}>
-                  <Github className="w-3.5 h-3.5" /> GitHub
+                  className="flex items-center gap-2 text-xs md:text-sm px-4 py-2.5 rounded-xl font-bold transition-all hover:scale-105 shadow-md"
+                  style={{ background: `${selectedProject.color}25`, border: `1.5px solid ${selectedProject.color}`, color: selectedProject.color }}>
+                  <Github className="w-4 h-4" /> View on GitHub
                 </a>
                 {selectedProject.live && (
                   <a href={selectedProject.live} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs px-3 py-2 rounded-lg font-medium transition-all hover:scale-105"
-                    style={{ background: `${selectedProject.color}22`, border: `1px solid ${selectedProject.color}`, color: selectedProject.color }}>
-                    <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+                    className="flex items-center gap-2 text-xs md:text-sm px-4 py-2.5 rounded-xl font-bold transition-all hover:scale-105 shadow-md"
+                    style={{ background: `${selectedProject.color}25`, border: `1.5px solid ${selectedProject.color}`, color: selectedProject.color }}>
+                    <ExternalLink className="w-4 h-4" /> Live Demo
                   </a>
                 )}
               </div>
@@ -192,24 +286,6 @@ export const Projects3DSection = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Bottom buttons */}
-      <div className="absolute bottom-8 left-0 right-0 z-10 flex justify-center gap-4">
-        <motion.a href="https://github.com/Vaibhav-0111?tab=repositories" target="_blank" rel="noopener noreferrer"
-          className="px-6 py-3 rounded-xl font-semibold text-sm transition-all hover:scale-105"
-          style={{ background: 'rgba(100,255,218,0.15)', border: '1.5px solid #64ffda', color: '#64ffda', backdropFilter: 'blur(10px)' }}
-          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-        >
-          View All Projects
-        </motion.a>
-        <motion.a href="/resume" 
-          className="px-6 py-3 rounded-xl font-semibold text-sm transition-all hover:scale-105"
-          style={{ background: 'rgba(168,85,247,0.15)', border: '1.5px solid #a855f7', color: '#a855f7', backdropFilter: 'blur(10px)' }}
-          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}
-        >
-          Download Resume
-        </motion.a>
-      </div>
     </section>
   );
 };

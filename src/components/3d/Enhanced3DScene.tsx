@@ -4,7 +4,7 @@ import { FloatingCube } from './FloatingCube';
 import { EnhancedParticleField } from './EnhancedParticleField';
 import { FloatingOrbs } from './FloatingOrbs';
 import { HolographicCard } from './HolographicCard';
-import { InteractiveSkillsOrb } from './InteractiveSkillsOrb';
+import { InteractiveSkillsOrb, Skill } from './InteractiveSkillsOrb';
 import { ProjectShowcase3D } from './ProjectShowcase3D';
 import { Suspense } from 'react';
 
@@ -12,7 +12,7 @@ interface Enhanced3DSceneProps {
   enableControls?: boolean;
   cameraPosition?: [number, number, number];
   mode?: 'hero' | 'skills' | 'projects' | 'about';
-  skills?: Array<{name: string; level: number; category: 'languages' | 'frameworks' | 'tools'}>;
+  skills?: Skill[];
   projects?: Array<{title: string; description: string; tech: string[]; color: string}>;
 }
 
@@ -24,35 +24,35 @@ export const Enhanced3DScene = ({
   projects = []
 }: Enhanced3DSceneProps) => {
   
-  const defaultSkills = [
-    { name: 'Python', level: 5, category: 'languages' as const },
-    { name: 'JavaScript', level: 5, category: 'languages' as const },
-    { name: 'React', level: 5, category: 'frameworks' as const },
-    { name: 'Node.js', level: 4, category: 'frameworks' as const },
-    { name: 'TypeScript', level: 4, category: 'languages' as const },
-    { name: 'Next.js', level: 4, category: 'frameworks' as const },
-    { name: 'Git', level: 5, category: 'tools' as const },
-    { name: 'Docker', level: 3, category: 'tools' as const },
+  const defaultSkills: Skill[] = [
+    { name: 'Java', level: 5, category: 'languages' },
+    { name: 'Spring Boot', level: 5, category: 'backend' },
+    { name: 'Python', level: 5, category: 'languages' },
+    { name: 'PostgreSQL', level: 5, category: 'database' },
+    { name: 'Kafka', level: 4, category: 'database' },
+    { name: 'Redis', level: 4, category: 'database' },
+    { name: 'Docker', level: 4, category: 'tools' },
+    { name: 'LangChain', level: 4, category: 'aiml' },
   ];
 
   const defaultProjects = [
     {
-      title: '3D Avatar Chatbot',
-      description: 'Interactive AI chatbot with 3D avatar integration using React.js and modern web technologies.',
-      tech: ['React', 'Node.js', 'Socket.io', '3D Graphics'],
+      title: 'Reliable Webhook\nDelivery Service',
+      description: 'Multi-tenant leased job queue webhook delivery service with HMAC-SHA256 and at-least-once delivery.',
+      tech: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
+      color: '#38bdf8'
+    },
+    {
+      title: 'NimbusCart\nUser Service',
+      description: 'Microservice with JWT authentication, role-based access control, and Flyway migrations.',
+      tech: ['Java', 'Spring Boot', 'Spring Security', 'JWT'],
+      color: '#34d399'
+    },
+    {
+      title: 'Agro-AI',
+      description: 'Crop disease prediction with CNN + LSTM and ONNX Runtime inference.',
+      tech: ['Python', 'CNN-LSTM', 'ONNX', 'Gemini API'],
       color: '#64ffda'
-    },
-    {
-      title: 'Learning Platform',
-      description: 'Personalized online learning and tutoring platform with adaptive content delivery.',
-      tech: ['HTML', 'CSS', 'JavaScript', 'Responsive Design'],
-      color: '#a855f7'
-    },
-    {
-      title: 'Code Challenge Winner',
-      description: 'Hackathon winning project showcasing innovative problem-solving and technical skills.',
-      tech: ['Python', 'Data Structures', 'Algorithms'],
-      color: '#ff6b9d'
     }
   ];
 
@@ -84,21 +84,21 @@ export const Enhanced3DScene = ({
             
             {/* Holographic welcome cards */}
             <HolographicCard 
-              text="Full Stack Developer" 
+              text="Backend Developer" 
               position={[-3, 2, -2]} 
-              color="#64ffda" 
+              color="#38bdf8" 
               delay={0}
             />
             <HolographicCard 
-              text="AI Enthusiast" 
+              text="Java & Spring Boot" 
               position={[3, -1, -1]} 
-              color="#a855f7" 
+              color="#34d399" 
               delay={1}
             />
             <HolographicCard 
-              text="Problem Solver" 
+              text="AI/ML Engineer" 
               position={[0, -3, -3]} 
-              color="#ff6b9d" 
+              color="#a855f7" 
               delay={2}
             />
           </>
@@ -113,7 +113,7 @@ export const Enhanced3DScene = ({
         
         {mode === 'projects' && (
           <>
-            <ProjectShowcase3D projects={projectsData} />
+            <ProjectShowcase3D projects={projectsData} onSelect={() => {}} selected={null} />
             <EnhancedParticleField count={1500} interactive={true} color="#a855f7" speed={0.015} />
           </>
         )}
@@ -125,17 +125,17 @@ export const Enhanced3DScene = ({
             
             {/* Achievement timeline in 3D */}
             <HolographicCard 
-              text="Hackathon Winner" 
+              text="Global Hackathon Winner" 
               position={[-2, 3, 0]} 
               color="#64ffda" 
             />
             <HolographicCard 
-              text="Internship Leader" 
+              text="Backend Architect" 
               position={[2, 1, 0]} 
               color="#a855f7" 
             />
             <HolographicCard 
-              text="Tech Fest Champion" 
+              text="Patent Analyst Trainee" 
               position={[0, -1, 0]} 
               color="#ff6b9d" 
             />

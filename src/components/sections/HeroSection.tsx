@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Enhanced3DScene } from '../3d/Enhanced3DScene';
 import { MagneticButton } from '../animations/MagneticButton';
-import { TextReveal } from '../animations/TextReveal';
 import { ScrambledText } from '../animations/ScrambledText';
 import { useState, useEffect } from 'react';
 import { Badge } from '../ui/badge';
@@ -61,7 +60,7 @@ export const HeroSection = () => {
         </div>
       </motion.div>
 
-      {/* Profile Photo — original size, natural portrait */}
+      {/* Profile Photo */}
       <motion.div className="absolute top-48 right-8 z-20 hidden lg:block"
         initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 1.8 }}
       >
@@ -117,7 +116,7 @@ export const HeroSection = () => {
             </motion.div>
             <motion.div className="flex items-center gap-2 text-xs" whileHover={{ scale: 1.05 }}>
               <div className="w-3 h-3 bg-gradient-to-r from-primary to-accent rounded-full"></div>
-              <span className="text-primary font-bold">CGPA: 8.00 | LPU</span>
+              <span className="text-primary font-bold">CGPA: 8.0 | LPU</span>
             </motion.div>
           </div>
         </div>
@@ -162,9 +161,9 @@ export const HeroSection = () => {
           <motion.div className="flex flex-wrap justify-center gap-2 mb-6"
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7 }}
           >
-            <Badge variant="secondary" className="glass">Data Scientist</Badge>
-            <Badge variant="secondary" className="glass">Machine Learning</Badge>
-            <Badge variant="secondary" className="glass">Python Developer</Badge>
+            <Badge variant="secondary" className="glass">Backend Developer</Badge>
+            <Badge variant="secondary" className="glass">Java & Spring Boot</Badge>
+            <Badge variant="secondary" className="glass">PostgreSQL & Kafka</Badge>
             <Badge variant="secondary" className="glass">AI/ML Engineer</Badge>
             <Badge variant="secondary" className="glass">Patent Analyst</Badge>
           </motion.div>
@@ -173,9 +172,9 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.8 }}
           >
             B.Tech CSE Student @ LPU | <span className="text-yellow-400 font-semibold">🏆 Global Rank 1 – Virtu Hack (21K+ participants)</span> |
-            Aspiring Data Scientist passionate about
-            <span className="text-primary font-semibold"> AI, Machine Learning & Agentic Systems</span>
-            to create impactful solutions.
+            Backend Developer & AI Engineer passionate about
+            <span className="text-primary font-semibold"> Java, Spring Boot, Distributed Architecture & Agentic AI</span>
+            to build resilient, high-impact systems.
           </motion.p>
 
           <motion.div className="flex flex-col sm:flex-row gap-4 justify-center items-center"
@@ -206,10 +205,10 @@ export const HeroSection = () => {
             </MagneticButton>
           </motion.div>
 
-          <motion.div className="mt-12 flex justify-center gap-6 flex-wrap"
+          <motion.div className="mt-12 flex justify-center gap-4 md:gap-6 flex-wrap"
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.4 }}
           >
-            {['Python', 'C++', 'Java', 'SQL', 'Power BI', 'LangChain', 'Docker'].map((tech, i) => (
+            {['Java', 'Spring Boot', 'PostgreSQL', 'Docker', 'Kafka', 'Redis', 'Python', 'LangChain'].map((tech, i) => (
               <motion.div key={tech}
                 className="glass px-4 py-2 rounded-lg text-sm font-medium border border-primary/20"
                 whileHover={{ scale: 1.1, y: -5, borderColor: 'hsl(var(--primary))' }}
